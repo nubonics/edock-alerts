@@ -9,14 +9,8 @@ TELEGRAM_CHAT_ID = "7167576076"
 
 [deployment]
 deploymentTarget = "autoscale"
-run = [
-  "gunicorn",
-  "--bind=0.0.0.0:8000",
-  "--reuse-port",
-  "--worker-class=uvicorn.workers.UvicornWorker",
-  "main:app",
-]
-build = ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port 8000"]
+run = ["gunicorn", "--bind=0.0.0.0:8080", "--reuse-port", "--worker-class=uvicorn.workers.UvicornWorker", "main:app"]
+build = ["echo", "no build step"]
 
 [nix]
 packages = ["libxcrypt"]
