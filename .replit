@@ -9,7 +9,7 @@ TELEGRAM_CHAT_ID = "7167576076"
 
 [deployment]
 deploymentTarget = "autoscale"
-run = ["gunicorn", "--bind=0.0.0.0:8080", "--reuse-port", "--worker-class=uvicorn.workers.UvicornWorker", "main:app"]
+run = ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]
 build = ["echo", "no build step"]
 
 [nix]
